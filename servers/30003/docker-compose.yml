@@ -1,0 +1,21 @@
+services:
+  minetest:
+    image: linuxserver/luanti:5.13.0-ls19
+    container_name: minetest_30003
+    ports:
+      - "30003:30000/udp"
+    volumes:
+      - ./world:/config/.minetest/worlds/world # 👈 Welt an die erwartete Stelle mounten
+      - ./mods:/config/.minetest/mods
+      - ./minetest.conf:/config/minetest.conf:ro
+      - ./games:/config/.minetest/games
+      - ./luanti-start.sh:/start-luanti.sh:ro # 👈 Skript reinmounten
+      - ../../shared/games:/config/.minetest/games:ro # shared games e.g. minetest
+    environment:
+      - MINETEST_WORLD_PATH=/config/world
+      - PUID=1000 # 👈 deine Benutzer-ID (prüfbar mit: id -u)
+      - PGID=1000 # 👈 deine Gruppen-ID (prüfbar mit: id -g)
+      - HOME=/config
+      - LUANTI_HOME=/config # 👈 wichtig, damit Luanti es beim Start übernimmt
+    entrypoint: [ "/bin/sh", "/start-luanti.sh" ]
+    restart: unless-stopped

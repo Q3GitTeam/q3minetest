@@ -13,7 +13,7 @@
 !**/world/query.osm
 !**/world/world2minetest/*.lua
 !**/world/world2minetest/mod.conf
-!**/world/world2minetest/map.data
+!**/world/world2minetest/map.dat
 
 # Docker runtime
 **/.docker/
@@ -29,3 +29,7 @@
 
 # Mods Ordner (werden erstmal von git ignoriert)
 servers/*/mods/
+
+# linuxserver.io optional hook dirs (not used)
+**/custom-cont-init.d/
+**/custom-services.d/
