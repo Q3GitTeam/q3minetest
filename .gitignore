@@ -10,8 +10,10 @@
 **/world/**
 # Ausnahmen:
 !**/world/world.mt
-!**/world/*.json
-!**/world/*.osm
+!**/world/query.osm
+!**/world/world2minetest/*.lua
+!**/world/world2minetest/mod.conf
+!**/world/world2minetest/map.data
 
 # Docker runtime
 **/.docker/
