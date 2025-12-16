@@ -29,7 +29,3 @@
 
 # Mods Ordner (werden erstmal von git ignoriert)
 servers/*/mods/
-
-# Block large OSM dumps even if JSON is allowed
-**/world/osm.json
-**/world/*.osm.json

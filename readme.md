@@ -42,6 +42,8 @@ Diese Dateien werden **niemals committet**:
 - `world/players.sqlite`
 - `world/auth.sqlite`
 - `world/mod_storage.sqlite`
+- `world/*.json` (z. B. OSM-Roh-Daten)
+- `world/world2minetest/*.png (Bilder als Vorschau)
 
 Diese Dateien ändern sich permanent und sind nicht merge-fähig.
 
@@ -52,16 +54,15 @@ Diese Dateien ändern sich permanent und sind nicht merge-fähig.
 Diese Dateien dürfen und sollen versioniert werden:
 
 - `world/world.mt`
-- `world/*.json` (z. B. OSM-Daten)
-- `world/*.osm`
+- `world/query.osm` Die Anfrage bei der Weltgenerierung aus OSM Daten
 - `world/*.txt`
 - sonstige feste Konfig- oder Seed-Dateien
 
 ---
 
-## Typischer Workflow (empfohlen)
+## Typischer Workflow
 
-### 1) Welt vom Server lokal holen (DEV)
+### Welt vom Server lokal holen (DEV)
 
 ```bash
 rsync -avz \
@@ -76,7 +77,7 @@ rsync -avz \
 
 ---
 
-### 2) Code ändern & versionieren
+### Code ändern & versionieren
 
 ```bash
 git status
@@ -89,7 +90,7 @@ git push
 
 ---
 
-### 3) Deployment auf dem Server
+### Deployment auf dem Server
 
 ```bash
 git pull
@@ -102,7 +103,7 @@ docker compose up -d
 
 ---
 
-### 4) Änderungen an Welten bewusst durchführen
+### Änderungen an Welten bewusst durchführen
 
 Wenn Änderungen an der Weltstruktur nötig sind (z. B. neue Seed-Daten,  
 OSM-Importe, vorbereitete Tutorial-Welten):
@@ -129,7 +130,7 @@ Eigenschaften:
 
 - gleicher Code & gleiche Mods  
 - eigene `world/`  
-- eigener Port (z. B. 30011)  
+- eigener Port (z. B. 31011)  
 
 ---
 
@@ -142,12 +143,5 @@ Welten werden **nur in Ausnahmefällen** versioniert, z. B.:
 - keine Spieler  
 - reproduzierbare Beispiele  
 
-Diese Fälle müssen **explizit dokumentiert** werden.
+Diese Fälle sollten **explizit dokumentiert** werden.
 
----
-
-## Merksatz
-
-> **Git versioniert Code.**  
-> **rsync bewegt Welten.**  
-> **Produktivdaten werden niemals gemergt.**
