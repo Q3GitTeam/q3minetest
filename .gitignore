@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Luanti/Minetest runtime data (sqlite backends)
+**/world/**
+# Ausnahmen:
+!**/world/world.mt
+!**/world/*.json
+!**/world/*.osm
+
+# Docker runtime
+**/.docker/
+
+# Common runtime
+**/debug.txt
+**/logs/
+**/log/
+**/*.log
+
+# Keep files für leere Ordner
+!**/.keep
+
+# Mods Ordner (werden erstmal von git ignoriert)
+servers/*/mods/

@@ -1,0 +1,12 @@
+services:
+  minetest:
+    image: registry.gitlab.com/minetest/minetest/server:5.4.1
+    container_name: minetest_30001
+    ports:
+      - "30001:30000/udp"
+    volumes:
+      - ./world:/config/world
+      - ./minetest.conf:/config/minetest.conf:ro
+      - ./mods:/config/mods:ro
+    command: --world /config/world
+    restart: unless-stopped
